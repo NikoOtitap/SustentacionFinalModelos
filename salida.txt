@@ -1,0 +1,23 @@
+ant -f C:\\Users\\Estudiantes\\Documents\\NetBeansProjects\\ProyectoFinalModelos\\Decorator -Dnb.internal.action.name=run run
+init:
+Deleting: C:\Users\Estudiantes\Documents\NetBeansProjects\ProyectoFinalModelos\Decorator\build\built-jar.properties
+deps-jar:
+Updating property file: C:\Users\Estudiantes\Documents\NetBeansProjects\ProyectoFinalModelos\Decorator\build\built-jar.properties
+Compiling 1 source file to C:\Users\Estudiantes\Documents\NetBeansProjects\ProyectoFinalModelos\Decorator\build\classes
+compile:
+run:
+--- Caso 1: Perfil base sin certificaciones ---
+NominaFinal{nombreConductor=Carlos Perez, licenciaVehiculo=C2, salarioBase=2000000.0Con salario total: 2000000.0
+--- Caso 2: Certificacion individual sin afectar a otros ---
+NominaFinal{nombreConductor=null, licenciaVehiculo=null, salarioBase=0.0NominaCertificado{bonusSalario=2300000.0, codigoCertificacion=CERT-NOC-01, descripcionNomina=22:00-06:00}Con salario total: 2300000.0
+NominaFinal{nombreConductor=Maria Gomez, licenciaVehiculo=C2, salarioBase=2000000.0Con salario total: 2000000.0
+--- Caso 3: Composicion apilada de certificaciones ---
+NominaFinal{nombreConductor=null, licenciaVehiculo=null, salarioBase=0.0NominaCertificado{bonusSalario=2760000.0, codigoCertificacion=CERT-PEL-02, descripcionNomina=Protocolo HAZMAT activo para Combustibles Clase 3}Con salario total: 2760000.0
+--- Caso 4: Retiro temporal de certificaciones ---
+NominaFinal{nombreConductor=Carlos Perez, licenciaVehiculo=C2, salarioBase=2000000.0Con salario total: 2000000.0
+--- Caso 5: Caso limite por certificacion vencida ---
+Rechazo de nomina: La certificacion temporal CERT-NOC-01 esta vencida y no puede liquidarse.
+--- Caso 6: Casos limite de precondicion y validacion ---
+Error: No se ha configurado un perfil de conductor para liquidar.
+Rechazo de construccion: El salario base debe ser mayor que cero.
+BUILD SUCCESSFUL (total time: 0 seconds)
